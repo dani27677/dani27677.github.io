@@ -4,59 +4,579 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Мой первый сайт</title>
+    <title>Данила — Техник и начинающий разработчик</title>
+
+    <meta name="description" content="Персональный сайт Данилы — техника и начинающего разработчика. Проекты, навыки и контакты.">
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            text-align: center;
+            padding: 0;
         }
 
-        .container {
-            max-width: 700px;
-            margin: 100px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0d12;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Навигация */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 13, 18, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b8bbc5;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* Главный экран */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 8% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #6c63ff;
+            filter: blur(180px);
+            opacity: 0.25;
+            top: 10%;
+            right: 5%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hello {
+            display: inline-block;
+            color: #8f88ff;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 50px;
+            margin-bottom: 25px;
         }
 
         h1 {
-            font-size: 40px;
+            font-size: clamp(45px, 8vw, 85px);
+            line-height: 1;
+            margin-bottom: 25px;
         }
 
-        p {
-            font-size: 20px;
-            color: #555;
+        h1 span {
+            color: #6c63ff;
         }
 
-        button {
-            padding: 15px 30px;
-            border: none;
-            border-radius: 10px;
-            background: black;
+        .hero p {
+            font-size: 21px;
+            color: #aeb1bc;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .button-primary {
+            background: #6c63ff;
             color: white;
-            font-size: 18px;
-            cursor: pointer;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .button-secondary {
+            border: 1px solid #333741;
+            color: #ddd;
+        }
+
+        .button-secondary:hover {
+            background: #181b23;
+        }
+
+        /* Общие секции */
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #969aa7;
+            max-width: 650px;
+            margin-bottom: 50px;
+        }
+
+        /* Обо мне */
+
+        .about {
+            background: #0f1117;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: #151820;
+            border: 1px solid #242832;
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #6c63ff;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .card p {
+            color: #9da1ad;
+        }
+
+        /* Навыки */
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 10px 17px;
+            background: #191c25;
+            border: 1px solid #292d38;
+            border-radius: 50px;
+            color: #cdd0d8;
+        }
+
+        /* Проекты */
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project {
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-number {
+            font-size: 14px;
+            color: #6c63ff;
+            margin-bottom: 20px;
+        }
+
+        .project h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .project p {
+            color: #999eaa;
+        }
+
+        /* Контакты */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            padding: 60px 30px;
+            background: linear-gradient(
+                135deg,
+                #151820,
+                #11131a
+            );
+            border: 1px solid #292d38;
+            border-radius: 25px;
+        }
+
+        .contact-box p {
+            color: #999eaa;
+            margin: 15px auto 30px;
+            max-width: 500px;
+        }
+
+        /* Футер */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666b77;
+            border-top: 1px solid #1e2129;
+        }
+
+        /* Телефон */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 34px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>Привет! 👋</h1>
+    <!-- Навигация -->
 
-        <p>
-            Это мой первый сайт,
-            созданный с нуля.
+    <nav>
+        <div class="logo">D<span>.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#skills">Навыки</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Главный экран -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="hello">
+                👋 Привет, я Данила
+            </div>
+
+            <h1>
+                Техник.<br>
+                <span>Будущий разработчик.</span>
+            </h1>
+
+            <p>
+                Создаю сайты, изучаю программирование
+                и постепенно превращаю идеи в реальные проекты.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="button button-primary">
+                    Мои проекты
+                </a>
+
+                <a href="#contact" class="button button-secondary">
+                    Связаться
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Обо мне -->
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">
+            Обо мне
+        </h2>
+
+        <p class="section-description">
+            Немного информации обо мне и том,
+            чем я занимаюсь.
         </p>
 
-        <button onclick="alert('Работает! 🎉')">
-            Нажми меня
-        </button>
-    </div>
+
+        <div class="about-grid">
+
+            <div class="card">
+
+                <h3>🛠️ Чем занимаюсь</h3>
+
+                <p>
+                    Работаю техником и занимаюсь техническими
+                    задачами, документацией и работой с программами.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>💻 К чему стремлюсь</h3>
+
+                <p>
+                    Изучаю веб-разработку и хочу постепенно
+                    перейти в IT и создавать полноценные
+                    веб-приложения.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Навыки -->
+
+    <section id="skills">
+
+        <h2 class="section-title">
+            Навыки
+        </h2>
+
+        <p class="section-description">
+            Технологии и направления, которые я изучаю
+            или использую.
+        </p>
+
+
+        <div class="skills">
+
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Git</div>
+            <div class="skill">GitHub</div>
+            <div class="skill">1С</div>
+            <div class="skill">Веб-разработка</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Проекты -->
+
+    <section class="about" id="projects">
+
+        <h2 class="section-title">
+            Мои проекты
+        </h2>
+
+        <p class="section-description">
+            Здесь будут появляться мои проекты
+            по мере изучения программирования.
+        </p>
+
+
+        <div class="projects">
+
+            <div class="card project">
+
+                <div>
+
+                    <div class="project-number">
+                        PROJECT 01
+                    </div>
+
+                    <h3>
+                        Этот сайт
+                    </h3>
+
+                    <p>
+                        Первый сайт, созданный мной
+                        с использованием HTML и CSS.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card project">
+
+                <div>
+
+                    <div class="project-number">
+                        PROJECT 02
+                    </div>
+
+                    <h3>
+                        Скоро здесь
+                    </h3>
+
+                    <p>
+                        Следующий проект появится здесь
+                        после изучения новых технологий.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card project">
+
+                <div>
+
+                    <div class="project-number">
+                        PROJECT 03
+                    </div>
+
+                    <h3>
+                        В разработке
+                    </h3>
+
+                    <p>
+                        Место для будущего
+                        большого проекта.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Контакты -->
+
+    <section class="contact" id="contact">
+
+        <div class="contact-box">
+
+            <h2 class="section-title">
+                Давай на связи
+            </h2>
+
+            <p>
+                Здесь позже можно разместить
+                Telegram, email или ссылки
+                на другие социальные сети.
+            </p>
+
+            <a href="mailto:example@email.com"
+               class="button button-primary">
+                Написать мне
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Футер -->
+
+    <footer>
+
+        © 2026 Данила. Все права защищены.
+
+    </footer>
 
 </body>
 </html>
